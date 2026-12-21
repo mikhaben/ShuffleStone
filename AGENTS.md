@@ -61,8 +61,9 @@ the end so the same toy never plays twice in a row.
 
 - Adding or removing a toy in a list resets that list's rotation.
 - `lastUsed` is the toy queued in the button, already taken out of `remaining`. `/reload` loads it
-  back into the new button instead of picking again; obtaining a new toy (`NEW_TOY_ADDED`) resets
-  every list's rotation.
+  back into the new button instead of picking again. Learning a hearthstone from `Data.lua`
+  (`NEW_TOY_ADDED`) empties every list's `remaining` and keeps `lastUsed`; other toys change
+  nothing.
 - Macros are named `SS: <listname>` and live in WoW's macro storage, so they survive sessions;
   renaming edits the macro in place to keep its action-bar slot.
 

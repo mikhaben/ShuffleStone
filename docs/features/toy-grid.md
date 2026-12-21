@@ -8,7 +8,7 @@ clicks toys to add them to the list or remove them from it.
 - `add-remove` toggles a toy in the selected list from either grid.
 - `unobtained` shows or hides toys the character does not own.
 - `ownership-scan` reads names, icons and ownership from the toy box at login and on toy events.
-- `new-toy` rescans when the character learns a toy and resets every rotation.
+- `new-toy` rescans when the character learns a toy; a new hearthstone refills every list's bag.
 
 ## How a user gets there
 

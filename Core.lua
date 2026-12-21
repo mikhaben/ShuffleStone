@@ -109,13 +109,13 @@ function NS:TOYS_UPDATED()
     C_Timer.After(0, EndFrame)
 end
 
-function NS:NEW_TOY_ADDED()
+function NS:NEW_TOY_ADDED(itemID)
     if not suppressRescan and not pendingRescan then
         C_Timer.After(0, EndFrame)
     end
     pendingRescan = false
     suppressRescan = true
-    RescanAndRefresh(true)
+    RescanAndRefresh(NS.scannedToys[itemID] ~= nil)
 end
 
 eventFrame:RegisterEvent("PLAYER_LOGIN")
