@@ -64,3 +64,4 @@ Automated: none.
   list has no macro.
 - Deleting or renaming in combat prints `Cannot delete during combat.` or
   `Cannot rename during combat.`; nothing is queued, so retry after combat.
+- The row's macro icon only drags: clicking it does nothing, and in combat the drag does nothing.

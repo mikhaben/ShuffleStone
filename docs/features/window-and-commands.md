@@ -42,3 +42,5 @@ Automated: none.
 - A macro marked `MISSING` in the dump was deleted from `/macro` by hand; opening its list in the
   window recreates it.
 - The window's height follows its content between fixed limits; it has no resize grip.
+- The window opens, closes, moves and refreshes in combat; list edits there are refused with a
+  `Cannot … during combat` line.

@@ -40,6 +40,10 @@ It stays a small, dependency-free addon (no Ace, only the embedded LibStub/Callb
 - Combat: anything that creates, edits or deletes macros or secure buttons checks
   `InCombatLockdown()` first. User actions print "Cannot … during combat" and do nothing; internal
   calls return early. Nothing is queued for after combat, so the user retries.
+- No secure template or protected frame is parented or anchored to the window or its children:
+  WoW applies a protected frame's combat restrictions to its parents and anchors, which would
+  block `/ss`, refreshes and dragging the window in combat. The per-list click buttons hang off
+  `UIParent`.
 - Refreshes reuse the button pools and pre-allocated buffers instead of building new tables.
   `NS.GetOwnedToysForList` (for a custom list) and `NS.GetListsContainingToy` return a buffer the
   next call overwrites; copy it before keeping it.
