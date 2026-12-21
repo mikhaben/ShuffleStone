@@ -49,6 +49,16 @@ local function PickAndApply(listKey, btn)
     end
 end
 
+local function LoadQueuedOrPick(listKey, btn)
+    local queued = NS.GetQueuedToy(listKey)
+    if queued then
+        SetButtonToy(btn, queued)
+        NS.UpdateMacroIcon(listKey, queued)
+    else
+        PickAndApply(listKey, btn)
+    end
+end
+
 local function CreateSecureButton(listKey)
     if NS.buttons[listKey] then
         return NS.buttons[listKey]
@@ -210,13 +220,7 @@ function NS.PreSelectAllButtons()
         local currentToy = btn:GetAttribute("toy")
         local hasValid = currentToy and NS.scannedToys[currentToy] and NS.scannedToys[currentToy].owned
         if not hasValid then
-            local queued = NS.GetQueuedToy(listKey)
-            if queued then
-                SetButtonToy(btn, queued)
-                NS.UpdateMacroIcon(listKey, queued)
-            else
-                PickAndApply(listKey, btn)
-            end
+            LoadQueuedOrPick(listKey, btn)
         end
     end
 end
@@ -287,7 +291,7 @@ function NS.RenameListButton(oldName, newName)
     end
 
     if NS.buttons[newName] then
-        PickAndApply(newName, NS.buttons[newName])
+        LoadQueuedOrPick(newName, NS.buttons[newName])
     end
 
     return true

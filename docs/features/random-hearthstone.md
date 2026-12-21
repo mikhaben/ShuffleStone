@@ -21,12 +21,12 @@ bag. No toy repeats until the bag is empty, and the last toy of one cycle never 
 ## Where it lives
 
 - [`NS.PickNextToy`](../../ToyEngine/Rotation.lua#L3): the shuffle bag, refill and no-repeat rule.
-- [`CreateSecureButton`](../../ToyEngine/Buttons.lua#L52): the hidden button; its `PostClick`
+- [`CreateSecureButton`](../../ToyEngine/Buttons.lua#L62): the hidden button; its `PostClick`
   pre-selects the next toy for the following click.
-- [`NS.EnsureMacro`](../../ToyEngine/Buttons.lua#L84): creates or rewrites the `SS: <list>` macro.
-- [`NS.UpdateMacroIcon`](../../ToyEngine/Buttons.lua#L115): the `#showtooltip item:<id>` line and
+- [`NS.EnsureMacro`](../../ToyEngine/Buttons.lua#L94): creates or rewrites the `SS: <list>` macro.
+- [`NS.UpdateMacroIcon`](../../ToyEngine/Buttons.lua#L125): the `#showtooltip item:<id>` line and
   icon, edited one frame after the click.
-- [`NS.PreSelectAllButtons`](../../ToyEngine/Buttons.lua#L206): loads a toy into every button
+- [`NS.PreSelectAllButtons`](../../ToyEngine/Buttons.lua#L216): loads a toy into every button
   after login and each rescan.
 
 ## How to prove it
@@ -56,7 +56,7 @@ Automated: none.
 - A click advances the rotation even when the toy is on cooldown and nothing casts, so read
   progress from the tooltip or `/ss debug`, not from the cast.
 - `last=` in `/ss debug` is the queued toy, not the one used last.
-- After a reload the button gets back the toy queued before it (`last=`), so a reload never
+- After a reload or a rename the button gets back the toy queued before it (`last=`), so neither
   costs a rotation entry.
 - In combat the button keeps its pre-selected toy and the rotation does not advance; the next
   pick happens on the first click after combat.

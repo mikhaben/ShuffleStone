@@ -19,7 +19,7 @@ The player opens and closes the ShuffleStone window, moves it, and prints a diag
 
 - [`SlashCmdList`](../../Core.lua#L128): the slash commands.
 - [`NS.PrintDebugInfo`](../../Core.lua#L142): the dump.
-- [`NS.ToggleMainFrame`](../../UI/MainFrame.lua#L406): show, hide and refresh.
+- [`NS.ToggleMainFrame`](../../UI/MainFrame.lua#L410): show, hide and refresh.
 - [`NS.CreateWindow`](../../UI/WindowFactory.lua#L6): the draggable frame and Escape-to-close.
 - [`NS.InitializeSettings`](../../UI/Settings.lua#L6): the Settings page.
 

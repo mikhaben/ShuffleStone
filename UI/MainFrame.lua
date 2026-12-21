@@ -192,8 +192,11 @@ function NS.CreateMainFrame()
     editor:SetPoint("RIGHT", frame, "RIGHT", -10, 0)
 
     editor.onNameChanged = function(newName)
-        if not newName or newName == "" then return end
         if selectedListKey == "__all__" then return end
+        if not newName or newName == "" then
+            editor.nameBox:SetText(selectedListKey)
+            return
+        end
         if newName == selectedListKey then return end
 
         if newName == "__all__" or NS.MacroNameForList(newName) == NS.MACRO_ALL_NAME then
@@ -222,6 +225,7 @@ function NS.CreateMainFrame()
             NS.RenameListButton(oldName, newName)
 
             selectedListKey = newName
+            NS.HideIconPicker()
             NS.RefreshMainFrame()
         end
     end
