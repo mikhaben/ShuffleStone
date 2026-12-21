@@ -17,6 +17,10 @@ end
 
 local function ToggleToyInList(toyID, isInList, isTopGrid)
     if selectedListKey == "__all__" then return end
+    if InCombatLockdown() then
+        print("|cffff8800ShuffleStone|r: Cannot edit lists during combat.")
+        return
+    end
 
     local list = NS.GetListByName(selectedListKey)
     if not list then return end

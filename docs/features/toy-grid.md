@@ -46,6 +46,8 @@ Automated: none.
 ## Gotchas
 
 - An unowned toy can sit in a list; its tooltip says `Skipped during randomization`.
+- In combat a click prints `Cannot edit lists during combat.` and the list is unchanged, because
+  the list's secure button cannot take the new toy until combat ends.
 - Right after login, icons can show the default hearthstone until the toy box data arrives; the
   `TOYS_UPDATED` rescan fixes them within a frame or two.
 - A toy missing from both grids is missing from `NS.HEARTHSTONE_TOYS`, not from the scan.
