@@ -93,8 +93,8 @@ function NS.EnsureMacro(listKey, macroName)
         EditMacro(existingID, macroName, nil, body)
     else
         local icon = NS.DEFAULT_ICON
-        local id = CreateMacro(macroName, icon, body, false)
-        if not id then
+        local created, id = pcall(CreateMacro, macroName, icon, body, false)
+        if not created or not id then
             print("|cffff8800ShuffleStone|r: Could not create macro '" .. macroName .. "'. Macro limit may be reached (120).")
         end
     end
