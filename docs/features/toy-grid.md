@@ -8,7 +8,7 @@ clicks toys to add them to the list or remove them from it.
 - `add-remove` toggles a toy in the selected list from either grid.
 - `unobtained` shows or hides toys the character does not own.
 - `ownership-scan` reads names, icons and ownership from the toy box at login and on toy events.
-- `new-toy` rescans when the character learns a toy and resets every rotation.
+- `new-toy` rescans when the character learns a toy; a new hearthstone refills every list's bag.
 
 ## How a user gets there
 
@@ -22,7 +22,7 @@ clicks toys to add them to the list or remove them from it.
 - [`ToggleToyInList`](../../UI/MainFrame.lua#L18): the add/remove and the rotation reset.
 - [`NS.CreateIconGrid`](../../UI/IconGrid.lua#L46): pooled icon buttons, tooltip, lock badge.
 - [`NS.ScanToys`](../../ToyEngine/Scanner.lua#L10): ownership, names and icons.
-- [`NS:TOYS_UPDATED`](../../Core.lua#L96) and [`NS:NEW_TOY_ADDED`](../../Core.lua#L105): rescans.
+- [`NS:TOYS_UPDATED`](../../Core.lua#L106) and [`NS:NEW_TOY_ADDED`](../../Core.lua#L112): rescans.
 - [`NS.HEARTHSTONE_TOYS`](../../Data.lua#L6): the toy registry the grids draw from.
 
 ## How to prove it
@@ -46,6 +46,8 @@ Automated: none.
 ## Gotchas
 
 - An unowned toy can sit in a list; its tooltip says `Skipped during randomization`.
+- In combat a click prints `Cannot edit lists during combat.` and the list is unchanged, because
+  the list's secure button cannot take the new toy until combat ends.
 - Right after login, icons can show the default hearthstone until the toy box data arrives; the
   `TOYS_UPDATED` rescan fixes them within a frame or two.
 - A toy missing from both grids is missing from `NS.HEARTHSTONE_TOYS`, not from the scan.

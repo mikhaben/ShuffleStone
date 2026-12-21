@@ -65,5 +65,7 @@ function NS.ResetRotation(listKey)
 end
 
 function NS.ResetAllRotations()
-    wipe(NS.db.rotationState)
+    for _, state in pairs(NS.db.rotationState) do
+        wipe(state.remaining)
+    end
 end
