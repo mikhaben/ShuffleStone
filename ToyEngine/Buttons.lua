@@ -200,6 +200,14 @@ function NS.ValidateAllRotations()
         end
     end
 
+    for listKey, state in pairs(NS.db.rotationState) do
+        if type(state) ~= "table" then
+            NS.db.rotationState[listKey] = nil
+        elseif type(state.remaining) ~= "table" then
+            state.remaining = {}
+        end
+    end
+
     local orphans
     for listKey in pairs(NS.db.rotationState) do
         if listKey ~= "__all__" and not NS.GetListByName(listKey) then

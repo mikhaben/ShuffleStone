@@ -30,7 +30,7 @@ bag. No toy repeats until the bag is empty, and the last toy of one cycle never 
 - [`NS.EnsureMacro`](../../ToyEngine/Buttons.lua#L122): creates or rewrites the `SS: <list>` macro.
 - [`NS.UpdateMacroIcon`](../../ToyEngine/Buttons.lua#L152): the `#showtooltip item:<id>` line and
   icon, edited one frame after the click.
-- [`NS.PreSelectAllButtons`](../../ToyEngine/Buttons.lua#L242): loads a toy into every button
+- [`NS.PreSelectAllButtons`](../../ToyEngine/Buttons.lua#L250): loads a toy into every button
   after login and each rescan.
 
 ## How to prove it
