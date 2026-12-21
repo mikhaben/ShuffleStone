@@ -13,17 +13,20 @@ bag. No toy repeats until the bag is empty, and the last toy of one cycle never 
 ## How a user gets there
 
 - Click or keybind the `SS: <list>` macro on an action bar.
-- Type `/click ShuffleStone_<list name without spaces or symbols>` in chat or another macro.
+- Type `/click ShuffleStone_<list name without spaces or symbols>` in chat or another macro. When
+  that name is already taken by another list (or by `All`, whose button is `ShuffleStone_all`), the
+  later list gets a number appended: `ShuffleStone_RaidNight2`. The list's `SS: <list>` macro
+  always names the right button.
 
 ## Where it lives
 
 - [`NS.PickNextToy`](../../ToyEngine/Rotation.lua#L3): the shuffle bag, refill and no-repeat rule.
-- [`CreateSecureButton`](../../ToyEngine/Buttons.lua#L35): the hidden button; its `PostClick`
+- [`CreateSecureButton`](../../ToyEngine/Buttons.lua#L52): the hidden button; its `PostClick`
   pre-selects the next toy for the following click.
-- [`NS.EnsureMacro`](../../ToyEngine/Buttons.lua#L67): creates or rewrites the `SS: <list>` macro.
-- [`NS.UpdateMacroIcon`](../../ToyEngine/Buttons.lua#L98): the `#showtooltip item:<id>` line and
+- [`NS.EnsureMacro`](../../ToyEngine/Buttons.lua#L84): creates or rewrites the `SS: <list>` macro.
+- [`NS.UpdateMacroIcon`](../../ToyEngine/Buttons.lua#L115): the `#showtooltip item:<id>` line and
   icon, edited one frame after the click.
-- [`NS.PreSelectAllButtons`](../../ToyEngine/Buttons.lua#L189): loads a toy into every button
+- [`NS.PreSelectAllButtons`](../../ToyEngine/Buttons.lua#L206): loads a toy into every button
   after login and each rescan.
 
 ## How to prove it

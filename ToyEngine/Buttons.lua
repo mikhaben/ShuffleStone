@@ -9,6 +9,23 @@ local function SafeName(listKey)
     return listKey:gsub("%s+", ""):gsub("[^%w]", "")
 end
 
+local function IsClickNameTaken(name)
+    for _, btn in pairs(NS.buttons) do
+        if btn.clickName == name then return true end
+    end
+    return false
+end
+
+local function UniqueClickName(listKey)
+    local base = "ShuffleStone_" .. SafeName(listKey)
+    local name, n = base, 1
+    while IsClickNameTaken(name) do
+        n = n + 1
+        name = base .. n
+    end
+    return name
+end
+
 local function ClearButtonAttributes(btn)
     btn:SetAttribute("type", nil)
     btn:SetAttribute("toy", nil)
@@ -33,12 +50,11 @@ local function PickAndApply(listKey, btn)
 end
 
 local function CreateSecureButton(listKey)
-    local btnName = "ShuffleStone_" .. SafeName(listKey)
-
     if NS.buttons[listKey] then
         return NS.buttons[listKey]
     end
 
+    local btnName = UniqueClickName(listKey)
     local btn = CreateFrame("Button", btnName, UIParent, "SecureActionButtonTemplate")
     btn:SetAttribute("type", "toy")
     btn:RegisterForClicks("AnyDown")
@@ -47,6 +63,7 @@ local function CreateSecureButton(listKey)
     btn:Hide()
     btn:SetSize(1, 1)
     btn.listKey = listKey
+    btn.clickName = btnName
 
     btn:SetScript("PostClick", function(self)
         if not InCombatLockdown() then
@@ -59,7 +76,7 @@ local function CreateSecureButton(listKey)
 end
 
 local function BuildMacroBody(listKey, toyID)
-    local btnName = "ShuffleStone_" .. SafeName(listKey)
+    local btnName = NS.buttons[listKey].clickName
     local showtooltip = toyID and ("#showtooltip item:" .. toyID) or "#showtooltip"
     return showtooltip .. "\n/stopcasting\n/click " .. btnName
 end
@@ -238,6 +255,13 @@ end
 function NS.RenameListButton(oldName, newName)
     if InCombatLockdown() then return false end
 
+    local oldBtn = NS.buttons[oldName]
+    if oldBtn then
+        ClearButtonAttributes(oldBtn)
+        oldBtn:Hide()
+        NS.buttons[oldName] = nil
+    end
+
     CreateSecureButton(newName)
 
     local oldMacroName = NS.macroNames[oldName]
@@ -255,12 +279,6 @@ function NS.RenameListButton(oldName, newName)
         NS.EnsureMacro(newName, NS.MacroNameForList(newName))
     end
 
-    local oldBtn = NS.buttons[oldName]
-    if oldBtn then
-        ClearButtonAttributes(oldBtn)
-        oldBtn:Hide()
-        NS.buttons[oldName] = nil
-    end
     NS.macroNames[oldName] = nil
 
     if NS.db.rotationState[oldName] then
