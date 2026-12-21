@@ -39,8 +39,10 @@ Automated: none.
 
 ## Gotchas
 
-- A macro marked `MISSING` in the dump was deleted from `/macro` by hand; opening its list in the
-  window recreates it.
+- A macro marked `MISSING` in the dump was deleted from `/macro` by hand, or could not be created
+  because all 120 account macro slots were full. Opening its list in the window, out of combat and
+  with a free slot, recreates it.
 - The window's height follows its content between fixed limits; it has no resize grip.
-- The window opens, closes, moves and refreshes in combat; list edits there are refused with a
-  `Cannot … during combat` line.
+- The window opens, closes, moves and refreshes in combat. Creating, renaming or deleting a list and
+  adding or removing toys are refused there with a `Cannot … during combat` line. `Change Icon` and
+  `Dynamic Icon` still save in combat; the macro picks them up on its next pick after combat.
