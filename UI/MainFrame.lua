@@ -196,7 +196,8 @@ function NS.CreateMainFrame()
         if selectedListKey == "__all__" then return end
         if newName == selectedListKey then return end
 
-        if newName == "__all__" then
+        if newName == "__all__" or NS.MacroNameForList(newName) == NS.MACRO_ALL_NAME then
+            print("|cffff8800ShuffleStone|r: The name '" .. newName .. "' is reserved.")
             editor.nameBox:SetText(selectedListKey)
             return
         end

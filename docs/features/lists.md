@@ -23,7 +23,7 @@ list's macro to an action bar.
 
 ## Where it lives
 
-- [`NS.CreateNewList`](../../UI/MainFrame.lua#L418): the new list and its seed toy.
+- [`NS.CreateNewList`](../../UI/MainFrame.lua#L419): the new list and its seed toy.
 - [`editor.onNameChanged`](../../UI/MainFrame.lua#L194) and
   [`NS.RenameListButton`](../../ToyEngine/Buttons.lua#L255): rename checks, macro rename, rotation
   carried over.
@@ -58,7 +58,8 @@ Automated: none.
 
 ## Gotchas
 
-- A rename to `__all__` is refused silently: the box reverts with no chat line.
+- A rename to `All` or `__all__` is refused with `The name '<name>' is reserved.` and the box
+  reverts: `All` would make the list's macro `SS: All`, the All Hearthstones macro.
 - WoW caps account macros at 120; when full, creating a list prints a macro-limit warning and the
   list has no macro.
 - Deleting or renaming in combat prints `Cannot delete during combat.` or
