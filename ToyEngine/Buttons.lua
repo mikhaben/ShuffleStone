@@ -193,7 +193,13 @@ function NS.PreSelectAllButtons()
         local currentToy = btn:GetAttribute("toy")
         local hasValid = currentToy and NS.scannedToys[currentToy] and NS.scannedToys[currentToy].owned
         if not hasValid then
-            PickAndApply(listKey, btn)
+            local queued = NS.GetQueuedToy(listKey)
+            if queued then
+                SetButtonToy(btn, queued)
+                NS.UpdateMacroIcon(listKey, queued)
+            else
+                PickAndApply(listKey, btn)
+            end
         end
     end
 end

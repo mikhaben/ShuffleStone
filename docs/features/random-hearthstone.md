@@ -40,8 +40,8 @@ an action bar; Dynamic Icon is on.
 - **No repeats.** Note the tooltip's toy before each of three clicks. The three toys differ.
 - **No back-to-back across cycles.** The toy queued after the third click differs from the third
   click's toy.
-- **Persist.** `/reload`, then `/ss debug`. The bag is not refilled: `remaining` is one lower than
-  before the reload, because login queues a new toy from the saved bag.
+- **Persist.** Note the tooltip's toy and `/ss debug`, then `/reload`. The tooltip names the same
+  toy, and `remaining` and `last=` are unchanged.
 - **Empty list.** Remove every toy from the list. Its row shows the empty-list warning and the
   macro does nothing when clicked.
 - **Proof.** Screenshot the `/ss debug` chat lines before and after the clicks.
@@ -53,7 +53,8 @@ Automated: none.
 - A click advances the rotation even when the toy is on cooldown and nothing casts, so read
   progress from the tooltip or `/ss debug`, not from the cast.
 - `last=` in `/ss debug` is the queued toy, not the one used last.
-- A reload drops the toy queued before it from the current cycle: login queues a fresh pick.
+- After a reload the button gets back the toy queued before it (`last=`), so a reload never
+  costs a rotation entry.
 - In combat the button keeps its pre-selected toy and the rotation does not advance; the next
   pick happens on the first click after combat.
 - A list with one owned toy always returns that toy; repeats are only avoided from two toys up.
