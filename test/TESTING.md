@@ -6,7 +6,7 @@ Features and how to prove each: [docs/features/README.md](../docs/features/READM
 
 None. The addon runs only inside the World of Warcraft client, and every module calls the game
 API, so there is no runner outside it. `./check.sh` is static only: luacheck, the no-comments
-rule, the file-length cap and the docs version-copy scan.
+rule, the file-length cap and the docs scans.
 
 ## Targets
 

@@ -4,7 +4,7 @@ Thanks for your interest! Bug reports, feature requests, and pull requests are a
 
 ## Building locally
 
-No toolchain needed beyond bash and zip. Before opening a PR, run `./check.sh` (needs `brew install luacheck ast-grep`): it lints with [luacheck](https://github.com/lunarmodules/luacheck), rejects code comments, caps a Lua file at 1000 lines, and rejects docs that copy the TOC's version or interface number.
+No toolchain needed beyond bash and zip. Before opening a PR, run `./check.sh` (needs `brew install luacheck ast-grep`): it lints with [luacheck](https://github.com/lunarmodules/luacheck), rejects code comments, caps a Lua file at 1000 lines, rejects docs that copy the TOC's version or interface number, and rejects doc links to missing files or to code lines that moved.
 
 ```bash
 ./build.sh
