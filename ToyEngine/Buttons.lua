@@ -124,13 +124,20 @@ function NS.EnsureMacro(listKey, macroName)
 
     NS.macroNames[listKey] = macroName
 
-    local body = BuildMacroBody(listKey)
+    local btn = NS.buttons[listKey]
+    local queued = btn and btn:GetAttribute("toy")
+    local body = BuildMacroBody(listKey, queued)
 
     local existingID = GetMacroIndexByName(macroName)
     if existingID and existingID > 0 then
         EditMacro(existingID, macroName, nil, body)
     else
-        local created, id = pcall(CreateMacro, macroName, NS.GetListIcon(listKey), body, false)
+        local icon = NS.GetListIcon(listKey)
+        local queuedInfo = queued and NS.scannedToys[queued]
+        if queuedInfo and NS.IsDynamicIcon(listKey) then
+            icon = queuedInfo.icon
+        end
+        local created, id = pcall(CreateMacro, macroName, icon, body, false)
         if not created or not id then
             print("|cffff8800ShuffleStone|r: Could not create macro '" .. macroName .. "'. Macro limit may be reached (120).")
         end
