@@ -8,7 +8,6 @@ local ownedToysBuffer = {}
 local EMPTY = {}
 
 function NS.ScanToys()
-    wipe(NS.scannedToys)
     wipe(NS.ownedToyIDs)
 
     for _, toyData in ipairs(NS.HEARTHSTONE_TOYS) do
@@ -22,11 +21,14 @@ function NS.ScanToys()
         if infoIcon then icon = infoIcon end
         local owned = PlayerHasToy(toyID)
 
-        NS.scannedToys[toyID] = {
-            name = toyName,
-            icon = icon,
-            owned = owned,
-        }
+        local info = NS.scannedToys[toyID]
+        if not info then
+            info = {}
+            NS.scannedToys[toyID] = info
+        end
+        info.name = toyName
+        info.icon = icon
+        info.owned = owned
 
         if owned then
             table.insert(NS.ownedToyIDs, toyID)
