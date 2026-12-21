@@ -48,6 +48,16 @@ function NS.PickNextToy(listKey)
     return toyID
 end
 
+function NS.GetQueuedToy(listKey)
+    local state = NS.db.rotationState[listKey]
+    local queued = state and state.lastUsed
+    if not queued then return nil end
+    for _, id in ipairs(NS.GetOwnedToysForList(listKey)) do
+        if id == queued then return queued end
+    end
+    return nil
+end
+
 function NS.ResetRotation(listKey)
     if NS.db.rotationState[listKey] then
         wipe(NS.db.rotationState[listKey].remaining)
