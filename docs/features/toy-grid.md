@@ -22,7 +22,7 @@ clicks toys to add them to the list or remove them from it.
 - [`ToggleToyInList`](../../UI/MainFrame.lua#L18): the add/remove and the rotation reset.
 - [`NS.CreateIconGrid`](../../UI/IconGrid.lua#L46): pooled icon buttons, tooltip, lock badge.
 - [`NS.ScanToys`](../../ToyEngine/Scanner.lua#L10): ownership, names and icons.
-- [`NS:TOYS_UPDATED`](../../Core.lua#L96) and [`NS:NEW_TOY_ADDED`](../../Core.lua#L105): rescans.
+- [`NS:TOYS_UPDATED`](../../Core.lua#L106) and [`NS:NEW_TOY_ADDED`](../../Core.lua#L112): rescans.
 - [`NS.HEARTHSTONE_TOYS`](../../Data.lua#L6): the toy registry the grids draw from.
 
 ## How to prove it

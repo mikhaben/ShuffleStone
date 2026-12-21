@@ -44,7 +44,7 @@ It stays a small, dependency-free addon (no Ace, only the embedded LibStub/Callb
   `NS.GetOwnedToysForList` (for a custom list) and `NS.GetListsContainingToy` return a buffer the
   next call overwrites; copy it before keeping it.
 - `TOYS_UPDATED` fires in bursts, so Core coalesces it into one rescan at the end of the frame.
-  `NS:NEW_TOY_ADDED` rescans at once and suppresses the `TOYS_UPDATED` that follows.
+  `NS:NEW_TOY_ADDED` rescans at once and suppresses `TOYS_UPDATED` for the rest of that frame.
 - `NS.UpdateMacroIcon` edits the macro one frame later (`C_Timer.After(0)`), so a macro body is
   never edited while it runs.
 - UI sizes, textures and colors come from `Constants.lua`.

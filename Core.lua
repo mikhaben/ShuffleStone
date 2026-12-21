@@ -93,17 +93,28 @@ local function RescanAndRefresh(resetRotations)
 end
 
 local pendingRescan = false
-function NS:TOYS_UPDATED()
-    if pendingRescan then return end
-    pendingRescan = true
-    C_Timer.After(0, function()
+local suppressRescan = false
+
+local function EndFrame()
+    suppressRescan = false
+    if pendingRescan then
         pendingRescan = false
         RescanAndRefresh(false)
-    end)
+    end
+end
+
+function NS:TOYS_UPDATED()
+    if pendingRescan or suppressRescan then return end
+    pendingRescan = true
+    C_Timer.After(0, EndFrame)
 end
 
 function NS:NEW_TOY_ADDED()
-    pendingRescan = true
+    if not suppressRescan and not pendingRescan then
+        C_Timer.After(0, EndFrame)
+    end
+    pendingRescan = false
+    suppressRescan = true
     RescanAndRefresh(true)
 end
 
