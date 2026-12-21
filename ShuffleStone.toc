@@ -1,8 +1,8 @@
-## Interface: 120105
+## Interface: 120107
 ## Title: ShuffleStone
 ## Notes: Randomize hearthstone toys with custom lists
 ## Author: justLuther
-## Version: 1.0.9
+## Version: 1.0.10
 ## IconTexture: Interface\AddOns\ShuffleStone\Assets\logo
 ## SavedVariables: ShuffleStoneDB
 ## X-Curse-Project-ID: 1469940

@@ -52,4 +52,5 @@ NS.HEARTHSTONE_TOYS = {
     { id = 265100, name = "Corewarden's Hearthstone" },
     { id = 281136, name = "Hiveborne Hearthstone" },
     { id = 281615, name = "Shadeweaver's Hearthstone" },
+    { id = 288912, name = "Wood-Cursed Hearthstone" },
 }
