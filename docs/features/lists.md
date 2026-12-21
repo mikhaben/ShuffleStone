@@ -25,10 +25,10 @@ list's macro to an action bar.
 
 - [`NS.CreateNewList`](../../UI/MainFrame.lua#L427): the new list and its seed toy.
 - [`editor.onNameChanged`](../../UI/MainFrame.lua#L198) and
-  [`NS.RenameListButton`](../../ToyEngine/Buttons.lua#L258): rename checks, macro rename, rotation
+  [`NS.RenameListButton`](../../ToyEngine/Buttons.lua#L270): rename checks, macro rename, rotation
   carried over.
 - [`deleteListBtn`](../../UI/MainFrame.lua#L153) and
-  [`NS.RemoveListButton`](../../ToyEngine/Buttons.lua#L236): delete.
+  [`NS.RemoveListButton`](../../ToyEngine/Buttons.lua#L255): delete.
 - [`NS.CreateListEditor`](../../UI/ListEditor.lua#L3): the list row and macro drag.
 - [`NS.ShowIconPicker`](../../UI/IconPicker.lua#L63): the icon picker window.
 

@@ -4,6 +4,7 @@ NS.buttons = {}
 NS.macroNames = {}
 
 local validatePoolSet = {}
+local framesByClickName = {}
 
 local function SafeName(listKey)
     return listKey:gsub("%s+", ""):gsub("[^%w]", "")
@@ -59,28 +60,46 @@ local function LoadQueuedOrPick(listKey, btn)
     end
 end
 
+local function OnPostClick(self)
+    if self.listKey and not InCombatLockdown() then
+        PickAndApply(self.listKey, self)
+    end
+end
+
+local function ClickFrameFor(clickName)
+    local btn = framesByClickName[clickName]
+    if not btn then
+        btn = CreateFrame("Button", clickName, UIParent, "SecureActionButtonTemplate")
+        btn:RegisterForClicks("AnyDown")
+        btn:SetAttribute("pressAndHoldAction", true)
+        btn:SetAttribute("typerelease", "toy")
+        btn:Hide()
+        btn:SetSize(1, 1)
+        btn.clickName = clickName
+        btn:SetScript("PostClick", OnPostClick)
+        framesByClickName[clickName] = btn
+    end
+    return btn
+end
+
+local function ReleaseButton(listKey)
+    local btn = NS.buttons[listKey]
+    if not btn then return end
+    if not InCombatLockdown() then
+        ClearButtonAttributes(btn)
+    end
+    btn.listKey = nil
+    NS.buttons[listKey] = nil
+end
+
 local function CreateSecureButton(listKey)
     if NS.buttons[listKey] then
         return NS.buttons[listKey]
     end
 
-    local btnName = UniqueClickName(listKey)
-    local btn = CreateFrame("Button", btnName, UIParent, "SecureActionButtonTemplate")
+    local btn = ClickFrameFor(UniqueClickName(listKey))
     btn:SetAttribute("type", "toy")
-    btn:RegisterForClicks("AnyDown")
-    btn:SetAttribute("pressAndHoldAction", true)
-    btn:SetAttribute("typerelease", "toy")
-    btn:Hide()
-    btn:SetSize(1, 1)
     btn.listKey = listKey
-    btn.clickName = btnName
-
-    btn:SetScript("PostClick", function(self)
-        if not InCombatLockdown() then
-            PickAndApply(self.listKey, self)
-        end
-    end)
-
     NS.buttons[listKey] = btn
     return btn
 end
@@ -234,14 +253,7 @@ function NS.CreateListButton(listName)
 end
 
 function NS.RemoveListButton(listName)
-    local btn = NS.buttons[listName]
-    if btn then
-        if not InCombatLockdown() then
-            ClearButtonAttributes(btn)
-        end
-        btn:Hide()
-        NS.buttons[listName] = nil
-    end
+    ReleaseButton(listName)
 
     if not InCombatLockdown() then
         local macroName = NS.macroNames[listName] or NS.MacroNameForList(listName)
@@ -258,13 +270,7 @@ end
 function NS.RenameListButton(oldName, newName)
     if InCombatLockdown() then return false end
 
-    local oldBtn = NS.buttons[oldName]
-    if oldBtn then
-        ClearButtonAttributes(oldBtn)
-        oldBtn:Hide()
-        NS.buttons[oldName] = nil
-    end
-
+    ReleaseButton(oldName)
     CreateSecureButton(newName)
 
     local oldMacroName = NS.macroNames[oldName]
