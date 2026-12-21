@@ -10,8 +10,9 @@ It stays a small, dependency-free addon (no Ace, only the embedded LibStub/Callb
 
 - `./check.sh` — must pass before a commit. It runs `luacheck .` (config in `.luacheckrc`: a new
   WoW API the addon reads goes in `read_globals`, a global it writes goes in `globals`), the
-  no-comments rule (`ast-grep scan`, rule in `lint-rules/`) and the 1000-line cap per Lua file.
-  Needs `brew install luacheck ast-grep`.
+  no-comments rule (`ast-grep scan`, rule in `lint-rules/`), the 1000-line cap per Lua file, and a
+  scan that fails when a Markdown file outside `release-notes/` copies the TOC's `## Version` or
+  `## Interface` value. Needs `brew install luacheck ast-grep`.
 - `./build.sh` — versioned zip in `build/`.
 - `./deploy-local.sh` — build and install into the local AddOns folder (`WOW_ADDONS_DIR` in the
   gitignored `.env`, template `.env.example`).
