@@ -165,6 +165,7 @@ function NS.CreateMainFrame()
                 break
             end
         end
+        NS.SyncListButtons()
         selectedListKey = "__all__"
         NS.HideIconPicker()
         NS.RefreshMainFrame()

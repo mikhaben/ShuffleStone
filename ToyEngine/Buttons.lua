@@ -5,26 +5,31 @@ NS.macroNames = {}
 
 local validatePoolSet = {}
 local framesByClickName = {}
+local clickNames = {}
+local clickNameUses = {}
 
 local function SafeName(listKey)
     return listKey:gsub("%s+", ""):gsub("[^%w]", "")
 end
 
-local function IsClickNameTaken(name)
-    for _, btn in pairs(NS.buttons) do
-        if btn.clickName == name then return true end
+local function AssignClickName(listKey)
+    local base = "ShuffleStone_" .. SafeName(listKey)
+    local uses = (clickNameUses[base] or 0) + 1
+    clickNameUses[base] = uses
+    if uses == 1 then
+        clickNames[listKey] = base
+    else
+        clickNames[listKey] = base .. "_" .. uses
     end
-    return false
 end
 
-local function UniqueClickName(listKey)
-    local base = "ShuffleStone_" .. SafeName(listKey)
-    local name, n = base, 1
-    while IsClickNameTaken(name) do
-        n = n + 1
-        name = base .. n
+local function ComputeClickNames()
+    wipe(clickNames)
+    wipe(clickNameUses)
+    AssignClickName("__all__")
+    for _, list in ipairs(NS.db.lists) do
+        AssignClickName(list.name)
     end
-    return name
 end
 
 local function ClearButtonAttributes(btn)
@@ -92,20 +97,24 @@ local function ReleaseButton(listKey)
     NS.buttons[listKey] = nil
 end
 
-local function CreateSecureButton(listKey)
-    if NS.buttons[listKey] then
-        return NS.buttons[listKey]
+local function MapButtons()
+    ComputeClickNames()
+    for listKey, btn in pairs(NS.buttons) do
+        if btn.clickName ~= clickNames[listKey] then
+            ReleaseButton(listKey)
+        end
     end
-
-    local btn = ClickFrameFor(UniqueClickName(listKey))
-    btn:SetAttribute("type", "toy")
-    btn.listKey = listKey
-    NS.buttons[listKey] = btn
-    return btn
+    for listKey, clickName in pairs(clickNames) do
+        if not NS.buttons[listKey] then
+            local btn = ClickFrameFor(clickName)
+            btn.listKey = listKey
+            NS.buttons[listKey] = btn
+        end
+    end
 end
 
 local function BuildMacroBody(listKey, toyID)
-    local btnName = NS.buttons[listKey].clickName
+    local btnName = clickNames[listKey]
     local showtooltip = toyID and ("#showtooltip item:" .. toyID) or "#showtooltip"
     return showtooltip .. "\n/stopcasting\n/click " .. btnName
 end
@@ -162,11 +171,10 @@ function NS.UpdateMacroIcon(listKey, toyID)
 end
 
 function NS.InitializeAllButtons()
-    CreateSecureButton("__all__")
+    MapButtons()
     NS.EnsureMacro("__all__", NS.MACRO_ALL_NAME)
 
     for _, list in ipairs(NS.db.lists) do
-        CreateSecureButton(list.name)
         NS.EnsureMacro(list.name, NS.MacroNameForList(list.name))
     end
 
@@ -243,8 +251,14 @@ function NS.PreSelectAllButtons()
     end
 end
 
+function NS.SyncListButtons()
+    if InCombatLockdown() then return end
+    MapButtons()
+    NS.PreSelectAllButtons()
+end
+
 function NS.CreateListButton(listName)
-    CreateSecureButton(listName)
+    MapButtons()
     NS.EnsureMacro(listName, NS.MacroNameForList(listName))
 
     if not InCombatLockdown() and NS.buttons[listName] then
@@ -270,35 +284,26 @@ end
 function NS.RenameListButton(oldName, newName)
     if InCombatLockdown() then return false end
 
-    ReleaseButton(oldName)
-    CreateSecureButton(newName)
-
-    local oldMacroName = NS.macroNames[oldName]
-    if oldMacroName then
-        local macroID = GetMacroIndexByName(oldMacroName)
-        if macroID and macroID > 0 then
-            local newMacroName = NS.MacroNameForList(newName)
-            local body = BuildMacroBody(newName)
-            EditMacro(macroID, newMacroName, nil, body)
-            NS.macroNames[newName] = newMacroName
-        end
-    end
-
-    if not NS.macroNames[newName] then
-        NS.EnsureMacro(newName, NS.MacroNameForList(newName))
-    end
-
-    NS.macroNames[oldName] = nil
-
     if NS.db.rotationState[oldName] then
         NS.db.rotationState[newName] = NS.db.rotationState[oldName]
         NS.db.rotationState[oldName] = nil
     end
 
-    if NS.buttons[newName] then
-        LoadQueuedOrPick(newName, NS.buttons[newName])
+    ReleaseButton(oldName)
+    local oldMacroName = NS.macroNames[oldName]
+    NS.macroNames[oldName] = nil
+    MapButtons()
+
+    local newMacroName = NS.MacroNameForList(newName)
+    local macroID = oldMacroName and GetMacroIndexByName(oldMacroName)
+    if macroID and macroID > 0 then
+        EditMacro(macroID, newMacroName, nil, BuildMacroBody(newName))
+        NS.macroNames[newName] = newMacroName
+    else
+        NS.EnsureMacro(newName, newMacroName)
     end
 
+    NS.PreSelectAllButtons()
     return true
 end
 
