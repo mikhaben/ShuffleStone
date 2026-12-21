@@ -13,17 +13,24 @@ bag. No toy repeats until the bag is empty, and the last toy of one cycle never 
 ## How a user gets there
 
 - Click or keybind the `SS: <list>` macro on an action bar.
-- Type `/click ShuffleStone_<list name without spaces or symbols>` in chat or another macro.
+- Type `/click ShuffleStone_<list name without spaces or symbols>` in chat or another macro. A
+  list whose stripped name no other list shares always keeps that name. When several lists strip
+  to the same name, the first in list order (with `All`, `ShuffleStone_all`, ahead of every list)
+  keeps it and the others get `_2`, `_3`, …: `ShuffleStone_RaidNight_2`. Names written only in
+  non-Latin letters strip to nothing: `ShuffleStone_`, then `ShuffleStone__2`.
+- An alias can change when an earlier list with the same stripped name is renamed or deleted. The
+  list's `SS: <list>` macro follows it; a hand-written `/click` line does not.
 
 ## Where it lives
 
 - [`NS.PickNextToy`](../../ToyEngine/Rotation.lua#L3): the shuffle bag, refill and no-repeat rule.
-- [`CreateSecureButton`](../../ToyEngine/Buttons.lua#L35): the hidden button; its `PostClick`
-  pre-selects the next toy for the following click.
-- [`NS.EnsureMacro`](../../ToyEngine/Buttons.lua#L67): creates or rewrites the `SS: <list>` macro.
-- [`NS.UpdateMacroIcon`](../../ToyEngine/Buttons.lua#L98): the `#showtooltip item:<id>` line and
+- [`ClickFrameFor`](../../ToyEngine/Buttons.lua#L76): the hidden button, one per `/click` name
+  per session; its `PostClick` pre-selects the next toy for the following click.
+- [`MapButtons`](../../ToyEngine/Buttons.lua#L132): gives each list its `/click` name and button.
+- [`NS.EnsureMacro`](../../ToyEngine/Buttons.lua#L161): creates or rewrites the `SS: <list>` macro.
+- [`NS.UpdateMacroIcon`](../../ToyEngine/Buttons.lua#L193): the `#showtooltip item:<id>` line and
   icon, edited one frame after the click.
-- [`NS.PreSelectAllButtons`](../../ToyEngine/Buttons.lua#L189): loads a toy into every button
+- [`NS.PreSelectAllButtons`](../../ToyEngine/Buttons.lua#L284): loads a toy into every button
   after login and each rescan.
 
 ## How to prove it
@@ -53,7 +60,7 @@ Automated: none.
 - A click advances the rotation even when the toy is on cooldown and nothing casts, so read
   progress from the tooltip or `/ss debug`, not from the cast.
 - `last=` in `/ss debug` is the queued toy, not the one used last.
-- After a reload the button gets back the toy queued before it (`last=`), so a reload never
+- After a reload or a rename the button gets back the toy queued before it (`last=`), so neither
   costs a rotation entry.
 - In combat the button keeps its pre-selected toy and the rotation does not advance; the next
   pick happens on the first click after combat.

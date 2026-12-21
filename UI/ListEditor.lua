@@ -14,7 +14,7 @@ function NS.CreateListEditor(parent)
     editor:SetBackdropColor(0.1, 0.1, 0.1, 0.8)
     editor:SetBackdropBorderColor(0.4, 0.4, 0.4, 0.8)
 
-    local macroIcon = CreateFrame("Button", "ShuffleStoneEditorMacroBtn", editor, "SecureActionButtonTemplate")
+    local macroIcon = CreateFrame("Button", "ShuffleStoneEditorMacroBtn", editor)
     macroIcon:SetSize(42, 42)
     macroIcon:SetPoint("TOPLEFT", 6, -6)
 
@@ -217,11 +217,6 @@ function NS.CreateListEditor(parent)
                 local macroID = GetMacroIndexByName(macroName)
                 if not macroID or macroID == 0 then
                     NS.EnsureMacro(listKey, macroName)
-                    macroID = GetMacroIndexByName(macroName)
-                end
-                if macroID and macroID > 0 then
-                    macroIcon:SetAttribute("type", "macro")
-                    macroIcon:SetAttribute("macro", macroID)
                 end
             end
         end

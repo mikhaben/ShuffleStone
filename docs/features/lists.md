@@ -23,12 +23,12 @@ list's macro to an action bar.
 
 ## Where it lives
 
-- [`NS.CreateNewList`](../../UI/MainFrame.lua#L418): the new list and its seed toy.
-- [`editor.onNameChanged`](../../UI/MainFrame.lua#L194) and
-  [`NS.RenameListButton`](../../ToyEngine/Buttons.lua#L238): rename checks, macro rename, rotation
+- [`NS.CreateNewList`](../../UI/MainFrame.lua#L428): the new list and its seed toy.
+- [`editor.onNameChanged`](../../UI/MainFrame.lua#L199) and
+  [`NS.RenameListButton`](../../ToyEngine/Buttons.lua#L326): rename checks, macro rename, rotation
   carried over.
-- [`deleteListBtn`](../../UI/MainFrame.lua#L149) and
-  [`NS.RemoveListButton`](../../ToyEngine/Buttons.lua#L216): delete.
+- [`deleteListBtn`](../../UI/MainFrame.lua#L153) and
+  [`NS.RemoveListButton`](../../ToyEngine/Buttons.lua#L311): delete.
 - [`NS.CreateListEditor`](../../UI/ListEditor.lua#L3): the list row and macro drag.
 - [`NS.ShowIconPicker`](../../UI/IconPicker.lua#L63): the icon picker window.
 
@@ -58,8 +58,10 @@ Automated: none.
 
 ## Gotchas
 
-- A rename to `__all__` is refused silently: the box reverts with no chat line.
+- A rename to `All` or `__all__` is refused with `The name '<name>' is reserved.` and the box
+  reverts: `All` would make the list's macro `SS: All`, the All Hearthstones macro.
 - WoW caps account macros at 120; when full, creating a list prints a macro-limit warning and the
   list has no macro.
 - Deleting or renaming in combat prints `Cannot delete during combat.` or
   `Cannot rename during combat.`; nothing is queued, so retry after combat.
+- The row's macro icon only drags: clicking it does nothing, and in combat the drag does nothing.

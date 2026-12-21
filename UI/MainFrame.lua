@@ -17,6 +17,10 @@ end
 
 local function ToggleToyInList(toyID, isInList, isTopGrid)
     if selectedListKey == "__all__" then return end
+    if InCombatLockdown() then
+        print("|cffff8800ShuffleStone|r: Cannot edit lists during combat.")
+        return
+    end
 
     local list = NS.GetListByName(selectedListKey)
     if not list then return end
@@ -161,6 +165,7 @@ function NS.CreateMainFrame()
                 break
             end
         end
+        NS.SyncListButtons()
         selectedListKey = "__all__"
         NS.HideIconPicker()
         NS.RefreshMainFrame()
@@ -192,11 +197,15 @@ function NS.CreateMainFrame()
     editor:SetPoint("RIGHT", frame, "RIGHT", -10, 0)
 
     editor.onNameChanged = function(newName)
-        if not newName or newName == "" then return end
         if selectedListKey == "__all__" then return end
+        if not newName or newName == "" then
+            editor.nameBox:SetText(selectedListKey)
+            return
+        end
         if newName == selectedListKey then return end
 
-        if newName == "__all__" then
+        if newName == "__all__" or NS.MacroNameForList(newName) == NS.MACRO_ALL_NAME then
+            print("|cffff8800ShuffleStone|r: The name '" .. newName .. "' is reserved.")
             editor.nameBox:SetText(selectedListKey)
             return
         end
@@ -221,6 +230,7 @@ function NS.CreateMainFrame()
             NS.RenameListButton(oldName, newName)
 
             selectedListKey = newName
+            NS.HideIconPicker()
             NS.RefreshMainFrame()
         end
     end
