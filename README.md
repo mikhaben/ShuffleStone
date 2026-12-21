@@ -13,8 +13,9 @@ A World of Warcraft addon that randomizes your hearthstone toys with a shuffle-b
 - **Custom Lists** — Create multiple toy lists ("Favorites", "Holiday Hearthstones", etc.) and switch between them instantly
 - **All Home Hearthstones Supported** — Covers every home hearthstone toy from Classic through Midnight (not Dalaran/Garrison variants)
 - **Click-to-Manage** — Visual overlay UI for adding/removing toys from lists with checkmarks and icons
-- **Floating Window** — Draggable, resizable custom UI window (Cooldown Manager style)
-- **Filtering** — Toggle "Show Unobtained" to see all supported toys or only the ones you own
+- **Dynamic Icon** — The macro's action bar icon shows the hearthstone queued next, or the list icon you pick
+- **Floating Window** — Draggable window that remembers its position
+- **Filtering** — Toggle "Unobtained" to see all supported toys or only the ones you own
 - **Combat Safe** — Uses SecureActionButton for macro usage during combat
 
 ## Quick Start
@@ -22,9 +23,8 @@ A World of Warcraft addon that randomizes your hearthstone toys with a shuffle-b
 1. Download and install ShuffleStone into your `World of Warcraft\_retail_\Interface\AddOns\` folder
 2. Reload your UI (`/reload`) or restart WoW
 3. Type `/ss` to open the main window
-4. Select toys from the grid to add them to your current list
-5. Drag the macro icon from the list editor to your action bar
-6. Click your macro to use a random toy!
+4. Drag the macro icon at the top left to your action bar to rotate through every hearthstone you own, or click **+ New List** and pick toys for a list of your own
+5. Click your macro to use a random toy!
 
 ## Commands
 
@@ -35,53 +35,24 @@ A World of Warcraft addon that randomizes your hearthstone toys with a shuffle-b
 
 ## Main Window
 
-### Zone 1: Toy Selection Grid
+The window edits one list at a time, picked in the **list dropdown** at the top left. "All Hearthstones" is built in and uses every hearthstone you own; each list you create gets its own macro.
 
-Shows all available hearthstones. Click a toy icon to add it to the current list (green checkmark appears when selected). Use the "Show Unobtained" checkbox to filter out toys you don't own.
-
-### Zone 2: List Editor
-
-Displays your saved lists with:
-- **Macro Icon** (left) — Drag to action bar to add the macro for this list
-- **List Name** — Click to edit the name
-- **Change Icon** — Open icon picker to customize the hearthstone icon texture
-- **Delete** — Remove the list
-
-### Add List Button
-
-Click to create a new custom list with default settings. Name it and start adding toys!
-
-### List Dropdown
-
-Switch between your saved lists (e.g., "All Hearthstones", "Favorites"). Changing the list updates the toy grid and changes which macro is used when you press a keybind.
-
-## Tech Stack
-
-- **Language:** Lua (WoW addon API)
-- **UI Framework:** Raw WoW frame API (no AceGUI)
-- **Templates Used:**
-  - BasicFrameTemplateWithInset (floating window)
-  - UIDropDownMenuTemplate (list selector)
-  - UIPanelScrollFrameTemplate (scrollable lists)
-  - SecureActionButtonTemplate (combat-safe macros)
+- **+ New List** creates "New List" with one random hearthstone you own in it.
+- **Trash button** beside the dropdown deletes the selected list and its macro.
+- **List row** under the dropdown: drag the macro icon to your action bar, type a new name and press Enter, click **Change Icon** to pick the list icon, and tick **Dynamic Icon** to let the macro icon follow the queued hearthstone.
+- **Toy grids**: for a custom list, "In This List" shows its toys (click to remove) and "All Hearthstones" shows the rest (click to add; a green checkmark marks toys already in the list). Tick **Unobtained** to include toys you don't own.
 
 ## Supported Hearthstones
 
-The addon supports all home hearthstones including:
-- Hearthstone (original)
-- Eternal Fire, Eternal Life, Eternal Frost
-- Everburning Hearthstone, Eternal Wormhole
-- Zenithial Beacon, Infinite Timereaver
-- Illimited Diamond Vessel, Shimmering Soulstone
-- And 20+ more home hearthstones
+Every home hearthstone toy, from The Innkeeper's Daughter and the holiday hearthstones through the Shadowlands covenant hearthstones to Midnight's Preyseeker's Hearthstone and Shadeweaver's Hearthstone. The full list is in [`Data.lua`](Data.lua).
 
 Does NOT include Dalaran, Garrison, or battle pet hearthstones.
 
 ## Creating Lists
 
-1. Click "Add List" button
-2. Enter a name for your list (e.g., "Raid Night")
-3. Click on toys in the grid to add them (checkmark appears)
+1. Click **+ New List**
+2. Type a name in the list row (e.g., "Raid Night") and press Enter
+3. Click toys in the "All Hearthstones" grid to add them (checkmark appears)
 4. Drag the macro icon from the list row to your action bar
 5. Use the macro to get random toys from that list!
 
@@ -95,11 +66,11 @@ When you click your macro:
 3. Once all toys are used, the list resets and the cycle repeats
 4. No toy is repeated twice in a row, ensuring variety
 
-Example: If your list has [Hearthstone, Eternal Fire, Eternal Life]:
-- Click 1: Uses Eternal Fire
-- Click 2: Uses Eternal Life (never Eternal Fire again)
-- Click 3: Uses Hearthstone (never Eternal Fire or Eternal Life again)
-- Click 4: Cycles reset, uses any of the three again
+Example: If your list has [Cosmic Hearthstone, Explosive Hearthstone, Stone of the Hearth]:
+- Click 1: Uses Explosive Hearthstone
+- Click 2: Uses Stone of the Hearth (never Explosive Hearthstone again this cycle)
+- Click 3: Uses Cosmic Hearthstone
+- Click 4: The cycle restarts with Explosive Hearthstone or Stone of the Hearth, never Cosmic Hearthstone twice in a row
 
 ### Macro System
 
