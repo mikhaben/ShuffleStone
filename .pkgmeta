@@ -23,6 +23,8 @@ ignore:
   - check.sh
   - sgconfig.yml
   - lint-rules
+  - docs
+  - test
   - .env
   - .env.example
   - .claude

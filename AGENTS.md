@@ -16,25 +16,19 @@ It stays a small, dependency-free addon (no Ace, only the embedded LibStub/Callb
 - `./build.sh` — versioned zip in `build/`.
 - `./deploy-local.sh` — build and install into the local AddOns folder (`WOW_ADDONS_DIR` in the
   gitignored `.env`, template `.env.example`).
-- In game: `/ss` toggles the window, `/ss debug` prints owned toys, lists, macros and rotation
-  state. There is no automated test suite; changes are checked in game after `/reload`.
+- There is no automated test suite. To check a change in game, follow
+  [test/TESTING.md](test/TESTING.md) for install, `/reload` and `/ss debug`.
 
-## Feature map
+## Where things live
 
-Load order is the file list in `ShuffleStone.toc`; every file shares the addon namespace `NS`.
-
-| Feature | Where |
-| --- | --- |
-| Events, SavedVariables defaults and merge, slash commands, debug dump | `Core.lua` |
-| Hearthstone toy registry (id, name); new toys from [Wowpedia](https://wowpedia.fandom.com/wiki/Category:Hearthstones) and [Wowhead](https://www.wowhead.com/items/consumables/toys) | `Data.lua` |
-| Sizes, textures, colors, shared helpers | `Constants.lua` |
-| Toy ownership scan, list lookups | `ToyEngine/Scanner.lua` |
-| Shuffle-bag pick and reset per list | `ToyEngine/Rotation.lua` |
-| SecureActionButtons, per-list macros, create/rename/remove | `ToyEngine/Buttons.lua` |
-| Main window: dropdown, toy grids, list actions | `UI/MainFrame.lua` |
-| Pooled icon grid, icon picker, list row, window frame | `UI/IconGrid.lua`, `UI/IconPicker.lua`, `UI/ListEditor.lua`, `UI/WindowFactory.lua` |
-| Settings panel | `UI/Settings.lua` |
-| Packaging and upload | `.github/workflows/release.yml`, `.pkgmeta` |
+- What the addon does for the player, where each feature's code is and how to prove it in game:
+  [docs/features/README.md](docs/features/README.md). Read it before changing a feature.
+- Load order is the file list in `ShuffleStone.toc`; every file shares the addon namespace `NS`.
+- `Core.lua` owns events, SavedVariables defaults and their merge, slash commands and the debug
+  dump; `Constants.lua` owns shared sizes, textures, colors and helpers.
+- New toys go in `Data.lua` (id and name). Sources: [Wowpedia](https://wowpedia.fandom.com/wiki/Category:Hearthstones)
+  and [Wowhead](https://www.wowhead.com/items/consumables/toys).
+- Packaging and upload: `.github/workflows/release.yml` and `.pkgmeta`.
 
 ## Rules
 

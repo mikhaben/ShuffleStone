@@ -29,6 +29,8 @@ There is no automated test suite; testing is in-game:
 2. `/ss` opens the main window — exercise the flow your change touches.
 3. `/ss debug` prints owned toys, lists, macros, and rotation state — include relevant output in your PR if it helps demonstrate the fix.
 
+Each feature's in-game proof steps are in [docs/features/](docs/features/README.md).
+
 ## Coding style
 
 Match the surrounding code. In particular:
