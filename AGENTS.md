@@ -50,7 +50,10 @@ It stays a small, dependency-free addon (no Ace, only the embedded LibStub/Callb
 - `TOYS_UPDATED` fires in bursts, so Core coalesces it into one rescan at the end of the frame.
   `NS:NEW_TOY_ADDED` rescans at once and suppresses `TOYS_UPDATED` for the rest of that frame.
 - `NS.UpdateMacroIcon` edits the macro one frame later (`C_Timer.After(0)`), so a macro body is
-  never edited while it runs.
+  never edited while it runs. Only the `PostClick` pick needs that delay.
+- `MapButtons` in `ToyEngine/Buttons.lua` is the one place that assigns `/click` names. When a
+  list's name moves to another button, it carries the queued toy over and rewrites that list's
+  macro in the same call, because combat may start before a deferred edit runs.
 - UI sizes, textures and colors come from `Constants.lua`.
 - The icon picker shows every icon at full brightness on purpose: it picks a look, not a toy the
   player owns.

@@ -24,13 +24,13 @@ bag. No toy repeats until the bag is empty, and the last toy of one cycle never 
 ## Where it lives
 
 - [`NS.PickNextToy`](../../ToyEngine/Rotation.lua#L3): the shuffle bag, refill and no-repeat rule.
-- [`ClickFrameFor`](../../ToyEngine/Buttons.lua#L74): the hidden button, one per `/click` name
+- [`ClickFrameFor`](../../ToyEngine/Buttons.lua#L76): the hidden button, one per `/click` name
   per session; its `PostClick` pre-selects the next toy for the following click.
-- [`MapButtons`](../../ToyEngine/Buttons.lua#L100): gives each list its `/click` name and button.
-- [`NS.EnsureMacro`](../../ToyEngine/Buttons.lua#L122): creates or rewrites the `SS: <list>` macro.
-- [`NS.UpdateMacroIcon`](../../ToyEngine/Buttons.lua#L159): the `#showtooltip item:<id>` line and
+- [`MapButtons`](../../ToyEngine/Buttons.lua#L132): gives each list its `/click` name and button.
+- [`NS.EnsureMacro`](../../ToyEngine/Buttons.lua#L161): creates or rewrites the `SS: <list>` macro.
+- [`NS.UpdateMacroIcon`](../../ToyEngine/Buttons.lua#L193): the `#showtooltip item:<id>` line and
   icon, edited one frame after the click.
-- [`NS.PreSelectAllButtons`](../../ToyEngine/Buttons.lua#L257): loads a toy into every button
+- [`NS.PreSelectAllButtons`](../../ToyEngine/Buttons.lua#L284): loads a toy into every button
   after login and each rescan.
 
 ## How to prove it

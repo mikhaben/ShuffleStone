@@ -7,6 +7,8 @@ local validatePoolSet = {}
 local framesByClickName = {}
 local clickNames = {}
 local clickNameUses = {}
+local movedKeys = {}
+local carriedToys = {}
 
 local function SafeName(listKey)
     return listKey:gsub("%s+", ""):gsub("[^%w]", "")
@@ -97,12 +99,48 @@ local function ReleaseButton(listKey)
     NS.buttons[listKey] = nil
 end
 
+local function BuildMacroBody(listKey, toyID)
+    local btnName = clickNames[listKey]
+    local showtooltip = toyID and ("#showtooltip item:" .. toyID) or "#showtooltip"
+    return showtooltip .. "\n/stopcasting\n/click " .. btnName
+end
+
+local function MacroIconFor(listKey, toyID)
+    if toyID and NS.IsDynamicIcon(listKey) then
+        local info = NS.scannedToys[toyID]
+        return info and info.icon or NS.DEFAULT_ICON
+    end
+    return NS.GetListIcon(listKey)
+end
+
+local function WriteMacro(listKey, macroID, macroName)
+    local btn = NS.buttons[listKey]
+    local toyID = btn and btn:GetAttribute("toy")
+    EditMacro(macroID, macroName, MacroIconFor(listKey, toyID), BuildMacroBody(listKey, toyID))
+end
+
+local function WriteMacroNow(listKey)
+    if InCombatLockdown() then return end
+    local macroName = NS.macroNames[listKey]
+    if not macroName then return end
+    local macroID = GetMacroIndexByName(macroName)
+    if macroID and macroID > 0 then
+        WriteMacro(listKey, macroID, macroName)
+    end
+end
+
 local function MapButtons()
     ComputeClickNames()
+    wipe(movedKeys)
+    wipe(carriedToys)
     for listKey, btn in pairs(NS.buttons) do
         if btn.clickName ~= clickNames[listKey] then
-            ReleaseButton(listKey)
+            movedKeys[#movedKeys + 1] = listKey
+            carriedToys[listKey] = btn:GetAttribute("toy")
         end
+    end
+    for _, listKey in ipairs(movedKeys) do
+        ReleaseButton(listKey)
     end
     for listKey, clickName in pairs(clickNames) do
         if not NS.buttons[listKey] then
@@ -111,12 +149,13 @@ local function MapButtons()
             NS.buttons[listKey] = btn
         end
     end
-end
-
-local function BuildMacroBody(listKey, toyID)
-    local btnName = clickNames[listKey]
-    local showtooltip = toyID and ("#showtooltip item:" .. toyID) or "#showtooltip"
-    return showtooltip .. "\n/stopcasting\n/click " .. btnName
+    for _, listKey in ipairs(movedKeys) do
+        local btn = NS.buttons[listKey]
+        if btn then
+            SetButtonToy(btn, carriedToys[listKey])
+            WriteMacroNow(listKey)
+        end
+    end
 end
 
 function NS.EnsureMacro(listKey, macroName)
@@ -132,12 +171,7 @@ function NS.EnsureMacro(listKey, macroName)
     if existingID and existingID > 0 then
         EditMacro(existingID, macroName, nil, body)
     else
-        local icon = NS.GetListIcon(listKey)
-        local queuedInfo = queued and NS.scannedToys[queued]
-        if queuedInfo and NS.IsDynamicIcon(listKey) then
-            icon = queuedInfo.icon
-        end
-        local created, id = pcall(CreateMacro, macroName, icon, body, false)
+        local created, id = pcall(CreateMacro, macroName, MacroIconFor(listKey, queued), body, false)
         if not created or not id then
             print("|cffff8800ShuffleStone|r: Could not create macro '" .. macroName .. "'. Macro limit may be reached (120).")
         end
@@ -158,8 +192,6 @@ end
 
 function NS.UpdateMacroIcon(listKey, toyID)
     if InCombatLockdown() then return end
-    local toyInfo = NS.scannedToys[toyID]
-    local icon = toyInfo and toyInfo.icon or NS.DEFAULT_ICON
 
     C_Timer.After(0, function()
         if InCombatLockdown() then return end
@@ -168,12 +200,7 @@ function NS.UpdateMacroIcon(listKey, toyID)
         local macroID = GetMacroIndexByName(macroName)
         if not macroID or macroID == 0 then return end
 
-        local body = BuildMacroBody(listKey, toyID)
-        if NS.IsDynamicIcon(listKey) then
-            EditMacro(macroID, macroName, icon, body)
-        else
-            EditMacro(macroID, macroName, NS.GetListIcon(listKey), body)
-        end
+        EditMacro(macroID, macroName, MacroIconFor(listKey, toyID), BuildMacroBody(listKey, toyID))
     end)
 end
 
@@ -304,7 +331,12 @@ function NS.RenameListButton(oldName, newName)
         NS.db.rotationState[oldName] = nil
     end
 
-    ReleaseButton(oldName)
+    local btn = NS.buttons[oldName]
+    NS.buttons[oldName] = nil
+    if btn then
+        btn.listKey = newName
+        NS.buttons[newName] = btn
+    end
     local oldMacroName = NS.macroNames[oldName]
     NS.macroNames[oldName] = nil
     MapButtons()
@@ -312,8 +344,8 @@ function NS.RenameListButton(oldName, newName)
     local newMacroName = NS.MacroNameForList(newName)
     local macroID = oldMacroName and GetMacroIndexByName(oldMacroName)
     if macroID and macroID > 0 then
-        EditMacro(macroID, newMacroName, nil, BuildMacroBody(newName))
         NS.macroNames[newName] = newMacroName
+        WriteMacro(newName, macroID, newMacroName)
     else
         NS.EnsureMacro(newName, newMacroName)
     end
