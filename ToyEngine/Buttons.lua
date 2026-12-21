@@ -102,8 +102,7 @@ function NS.EnsureMacro(listKey, macroName)
     if existingID and existingID > 0 then
         EditMacro(existingID, macroName, nil, body)
     else
-        local icon = NS.DEFAULT_ICON
-        local created, id = pcall(CreateMacro, macroName, icon, body, false)
+        local created, id = pcall(CreateMacro, macroName, NS.GetListIcon(listKey), body, false)
         if not created or not id then
             print("|cffff8800ShuffleStone|r: Could not create macro '" .. macroName .. "'. Macro limit may be reached (120).")
         end
@@ -138,7 +137,7 @@ function NS.UpdateMacroIcon(listKey, toyID)
         if NS.IsDynamicIcon(listKey) then
             EditMacro(macroID, macroName, icon, body)
         else
-            EditMacro(macroID, macroName, nil, body)
+            EditMacro(macroID, macroName, NS.GetListIcon(listKey), body)
         end
     end)
 end

@@ -24,9 +24,9 @@ bag. No toy repeats until the bag is empty, and the last toy of one cycle never 
 - [`CreateSecureButton`](../../ToyEngine/Buttons.lua#L62): the hidden button; its `PostClick`
   pre-selects the next toy for the following click.
 - [`NS.EnsureMacro`](../../ToyEngine/Buttons.lua#L94): creates or rewrites the `SS: <list>` macro.
-- [`NS.UpdateMacroIcon`](../../ToyEngine/Buttons.lua#L125): the `#showtooltip item:<id>` line and
+- [`NS.UpdateMacroIcon`](../../ToyEngine/Buttons.lua#L124): the `#showtooltip item:<id>` line and
   icon, edited one frame after the click.
-- [`NS.PreSelectAllButtons`](../../ToyEngine/Buttons.lua#L216): loads a toy into every button
+- [`NS.PreSelectAllButtons`](../../ToyEngine/Buttons.lua#L215): loads a toy into every button
   after login and each rescan.
 
 ## How to prove it
