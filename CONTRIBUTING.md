@@ -4,7 +4,7 @@ Thanks for your interest! Bug reports, feature requests, and pull requests are a
 
 ## Building locally
 
-No toolchain needed beyond bash and zip. Before opening a PR, run `./check.sh` (needs `brew install luacheck ast-grep`): it lints with [luacheck](https://github.com/lunarmodules/luacheck), rejects code comments, and caps a Lua file at 1000 lines.
+No toolchain needed beyond bash and zip. Before opening a PR, run `./check.sh` (needs `brew install luacheck ast-grep`): it lints with [luacheck](https://github.com/lunarmodules/luacheck), rejects code comments, caps a Lua file at 1000 lines, rejects docs that copy the TOC's version or interface number, and rejects doc links to missing files or to code lines that moved.
 
 ```bash
 ./build.sh
@@ -28,6 +28,8 @@ There is no automated test suite; testing is in-game:
 1. `./deploy-local.sh`, then `/reload` in WoW (or restart the client).
 2. `/ss` opens the main window — exercise the flow your change touches.
 3. `/ss debug` prints owned toys, lists, macros, and rotation state — include relevant output in your PR if it helps demonstrate the fix.
+
+Each feature's in-game proof steps are in [docs/features/](docs/features/README.md).
 
 ## Coding style
 
